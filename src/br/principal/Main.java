@@ -1,17 +1,36 @@
-package br.principal;
+import br.model.Sistema;
+import br.model.Usuario;
 
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
 public class Main {
     public static void main(String[] args) {
-        //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-        // to see how IntelliJ IDEA suggests fixing it.
-        System.out.printf("Hello and welcome!");
 
-        for (int i = 1; i <= 5; i++) {
-            //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-            // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-            System.out.println("i = " + i);
-        }
+        Sistema sistema = new Sistema();
+
+        // Registrando usuários
+        sistema.registrarSuporte(new Usuario("Alice"));
+        sistema.registrarSuporte(new Usuario("Diego"));
+
+        sistema.registrarLaboratorio(new Usuario("Bruno"));
+        sistema.registrarLaboratorio(new Usuario("Érica"));
+
+        sistema.registrarSecretaria(new Usuario("Carla", 1));
+        sistema.registrarSecretaria(new Usuario("Fernando", 3));
+        sistema.registrarSecretaria(new Usuario("Hugo", 2));
+
+        // Exibir estado
+        sistema.mostrarEstados();
+
+        System.out.println("\nAtendimentos:");
+        System.out.println("Suporte -> " + sistema.atender("suporte"));
+        System.out.println("Laboratório -> " + sistema.atender("laboratorio"));
+        System.out.println("Secretaria -> " + sistema.atender("secretaria"));
+
+        // Depois do atendimento
+        System.out.println("\nEstados atualizados:");
+        sistema.mostrarEstados();
+
+        System.out.println("\nHistórico:");
+        sistema.mostrarHistorico();
     }
 }
+
